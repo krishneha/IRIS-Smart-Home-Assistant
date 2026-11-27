@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1,
+               viewport-fit=cover, maximum-scale=1">
+
+<title>IRIS</title>
+
+<meta name="theme-color" content="#0a0806">
+<meta name="description"
+      content="IRIS — AI voice assistant with smart home control">
+
+<link rel="manifest" href="/manifest.json">
+
+<!-- iOS -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRIS">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+<!-- Android / Desktop -->
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png"
+      sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png"
+      sizes="192x192" href="/icons/icon-192.png">
+
+<link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div id="splash">
+  <img src="/icons/icon-512.png" alt="IRIS">
+  <div id="splash-title">I.R.I.S</div>
+</div>
+
+<div id="login-overlay">
+  <div id="login-box">
+    <img src="/icons/icon-192.png" alt="IRIS">
+    <h2>I.R.I.S</h2>
+    <p>Enter the PIN shown in the server console</p>
+    <input type="password" id="login-pin" inputmode="numeric"
+           autocomplete="off" placeholder="PIN" maxlength="12">
+    <button id="login-btn">Unlock</button>
+    <div id="login-error"></div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">IRIS</div>
+    <div class="status-pill offline" id="status-pill">
+      CONNECTING…
+    </div>
+  </header>
+
+
+  <!-- IRIS CORE -->
+  <div id="core-wrap">
+
+    <div id="core"></div>
+
+    <div id="state-label">
+      IDLE
+    </div>
+
+  </div>
+
+
+  <!-- NAVIGATION -->
+  <div id="mode-tabs">
+
+    <button id="tab-chat" class="active">
+      💬 Chat
+    </button>
+
+    <button id="tab-voice">
+      🎤 Voice
+    </button>
+
+    <button id="tab-devices">
+      🏠 Devices
+    </button>
+
+    <button id="tab-settings">
+      ⚙ Settings
+    </button>
+
+  </div>
+
+
+  <!-- CHAT -->
+  <div id="log"></div>
+
+
+  <!-- VOICE -->
+  <div id="voice-panel">
+
+    <button id="mic-btn">
+      🎤
+    </button>
+
+    <div id="voice-hint">
+      Tap to speak. IRIS listens once, replies, then stops.
+    </div>
+
+  </div>
+
+
+  <!-- DEVICES -->
+  <div id="devices-panel"></div>
+
+
+  <!-- SETTINGS -->
+  <div id="settings-panel">
+
+    <div>
+      <label>Female Voices</label>
+      <select id="voice-select-female"></select>
+    </div>
+
+    <div>
+      <label>Male Voices</label>
+      <select id="voice-select-male"></select>
+    </div>
+
+    <div>
+
+      <label>Speaking Speed</label>
+
+      <div class="rate-row">
+
+        <button data-rate="-5%">
+          Slower
+        </button>
+
+        <button data-rate="+12%" class="active">
+          Normal
+        </button>
+
+        <button data-rate="+20%">
+          Faster
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div>
+
+      <label>Groq API Key</label>
+
+      <input
+        type="password"
+        id="api-key-input"
+        placeholder="paste your Groq key"
+      >
+
+      <button id="save-key-btn">
+        Save Key
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- INPUT -->
+  <div id="input-bar">
+
+    <input
+      id="text-input"
+      type="text"
+      placeholder="Message IRIS…"
+      autocomplete="off"
+    >
+
+    <button id="send-btn">
+      Send
+    </button>
+
+  </div>
+
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>

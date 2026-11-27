@@ -1,0 +1,25 @@
+{
+  "_comment": "Copy this file to 'fire_config.json' (same folder as iris.py) to enable fire/smoke monitoring. Delete or rename it to disable.",
+
+  "port": "COM5",
+  "baud": 115200,
+
+  "thresholds": {
+    "temp_c": 60.0,
+    "smoke_raw": 300,
+    "flame_detected": true
+  },
+
+  "repeat_seconds": 15,
+
+  "emergency_devices": {
+    "fan": "bedroom_fan",
+    "buzzer": null,
+    "led": null
+  },
+
+  "telegram_token": null,
+  "telegram_chat_id": null,
+
+  "email": null
+}

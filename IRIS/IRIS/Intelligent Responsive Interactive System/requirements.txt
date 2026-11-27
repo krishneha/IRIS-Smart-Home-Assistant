@@ -1,0 +1,54 @@
+# ── REQUIRED ──────────────────────────────────────────────────────────
+SpeechRecognition
+sounddevice
+scipy
+numpy
+
+# ── VOICE (TTS) ──────────────────────────────────────────────────────
+# edge-tts + pygame is the primary voice path: natural Microsoft Edge
+# neural voices, and pygame is what lets Voice-OFF / switching voices
+# stop playback INSTANTLY instead of finishing the current line.
+edge-tts
+pygame-ce
+# ^ using pygame-ce (community fork) instead of plain "pygame" — it's a
+#   perfect drop-in (code still does `import pygame`) but ships precompiled
+#   wheels for new Python versions much sooner. Plain pygame doesn't yet
+#   have a wheel for very new Python releases and tries to compile from
+#   source instead, which fails because that old build script depends on
+#   distutils, removed in Python 3.12+.
+
+# Offline fallback voice, only used if edge-tts/internet is unavailable.
+pyttsx3
+
+# Only needed if pygame somehow isn't available (legacy fallback playback).
+playsound==1.2.2
+
+# ── BRAIN (Groq / OpenAI-compatible client) ─────────────────────────
+openai
+
+# ── OPTIONAL ─────────────────────────────────────────────────────────
+# Nicer/faster YouTube title lookups. Not required — IRIS has a built-in
+# fallback (urllib) that still finds and plays the first real video result
+# even without this installed.
+youtube-search
+
+# ── SMART HOME (IoT control) ────────────────────────────────────────
+# requests: HTTP-protocol devices (ESP32 relay boards, etc.)
+# paho-mqtt: MQTT-protocol devices (door locks, sensors, anything on a broker)
+# websocket-client: only needed for websocket-protocol devices
+requests
+paho-mqtt
+websocket-client
+
+# ── FIRE / SMOKE MONITOR (optional — only if fire_config.json exists) ──
+# pyserial: reads the ESP32's Bluetooth/USB serial JSON stream
+pyserial
+
+# ── WEB / PWA SERVER (optional — only needed if you run server.py to use
+#    IRIS from a phone/browser instead of, or alongside, the desktop app) ──
+fastapi
+uvicorn[standard]
+
+# ── WINDOWS PACKAGING (optional — only needed to build IRIS.exe) ──────
+pyinstaller
+

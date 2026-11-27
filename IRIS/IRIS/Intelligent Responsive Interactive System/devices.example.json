@@ -1,0 +1,59 @@
+{
+  "mqtt_broker": "192.168.1.50",
+  "mqtt_port": 1883,
+  "mqtt_user": null,
+  "mqtt_pass": null,
+
+  "devices": [
+    {
+      "id": "living_room_light",
+      "name": "Living Room Light",
+      "room": "living room",
+      "type": "light",
+      "protocol": "mqtt",
+      "command_topic": "home/living_room/light/set",
+      "state_topic": "home/living_room/light/state",
+      "initial_state": "off"
+    },
+    {
+      "id": "bedroom_fan",
+      "name": "Bedroom Fan",
+      "room": "bedroom",
+      "type": "fan",
+      "protocol": "http",
+      "base_url": "http://10.102.2.120/",
+      "endpoints": { "on": "/relay/on", "off": "/relay/off", "status": "/status" },
+      "initial_state": "off"
+    },
+    {
+      "id": "living_room_ac",
+      "name": "Living Room AC",
+      "room": "living room",
+      "type": "ac",
+      "protocol": "mqtt",
+      "command_topic": "home/living_room/ac/set",
+      "state_topic": "home/living_room/ac/state",
+      "initial_state": "off"
+    },
+    {
+      "id": "bedroom_tv",
+      "name": "Bedroom TV",
+      "room": "bedroom",
+      "type": "tv",
+      "protocol": "http",
+      "base_url": "http://192.168.1.62",
+      "endpoints": { "on": "/power/on", "off": "/power/off", "status": "/status" },
+      "initial_state": "off"
+    },
+    {
+      "id": "front_door_lock",
+      "name": "Front Door Lock",
+      "room": "entrance",
+      "type": "door_lock",
+      "protocol": "mqtt",
+      "command_topic": "home/entrance/front_door_lock/set",
+      "state_topic": "home/entrance/front_door_lock/state",
+      "initial_state": "close"
+    }
+  ]
+}

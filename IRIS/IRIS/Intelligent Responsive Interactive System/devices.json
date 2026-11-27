@@ -1,0 +1,63 @@
+{
+  "mqtt_broker": null,
+  "mqtt_port": 1883,
+  "devices": [
+    {
+      "id": "five_leds",
+      "name": "LIGHTS",
+      "room": "room",
+      "type": "light",
+      "protocol": "http",
+      "base_url": "http://10.242.115.120",
+      "endpoints": {
+        "on": "/leds/on",
+        "off": "/leds/off",
+        "toggle": "/leds/on"
+      },
+      "initial_state": "off"
+    },
+    {
+      "id": "smoke_buzzer",
+      "name": "Buzzer",
+      "room": "room",
+      "type": "buzzer",
+      "protocol": "http",
+      "base_url": "http://10.242.115.120/",
+      "endpoints": {
+        "on": "/buzzer/on",
+        "off": "/buzzer/off",
+        "toggle": "/buzzer/on"
+      },
+      "initial_state": "off"
+    },
+    {
+      "id": "smoke_sensor",
+      "name": "Smoke Sensor",
+      "room": "room",
+      "type": "smoke_sensor",
+      "protocol": "http",
+      "base_url": "http://10.242.115.120/",
+      "endpoints": {
+        "status": "/status"
+      },
+      "initial_state": "unknown"
+    },
+    {
+      "id": "dc_fan",
+      "name": "Fan",
+      "room": "Room",
+      "type": "fan",
+      "protocol": "http",
+      "base_url": "http://10.242.115.120/",
+      "endpoints": {
+        "on": "/fan/forward",
+        "off": "/fan/stop",
+        "forward": "/fan/forward",
+        "backward": "/fan/backward",
+        "stop": "/fan/stop",
+        "status": "/status"
+      },
+      "initial_state": "stopped"
+    }
+  ]
+}
